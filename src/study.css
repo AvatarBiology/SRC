@@ -1,0 +1,215 @@
+.study {
+  margin: 10px 0 18px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.studyLine {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 6px 8px;
+}
+.studyLine button {
+  font-size: 14px;
+  text-align: left;
+  padding: 7px 9px;
+  color: var(--accent);
+}
+.studyLine svg,
+.study > small svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.study .goTask {
+  color: var(--ink);
+}
+.goTask span,
+.rubric span {
+  color: var(--accent);
+  background: var(--soft);
+  padding: 3px 8px;
+  border-radius: 7px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.study > small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 16px 12px;
+}
+.exercise {
+  padding: 18px;
+  border-top: 1px solid var(--line);
+}
+.exercise h3,
+.exercise h4,
+.selfCheck p {
+  margin: 0 0 8px;
+}
+.exercise h4 {
+  margin-top: 18px;
+}
+.answerRow {
+  border: 1px solid var(--line);
+  margin: 9px 0;
+  width: 100%;
+  text-align: left;
+}
+.answerRow span {
+  color: var(--accent);
+  background: var(--soft);
+  border-radius: 50%;
+  width: 26px;
+  text-align: center;
+  flex: none;
+}
+.answerRow[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--soft);
+}
+.organize {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.selfCheck {
+  border-top: 1px solid var(--line);
+  margin-top: 18px;
+}
+.selfCheck .secondary {
+  margin-top: 14px;
+}
+.selfCheck .tabs button,
+.reviewTabs button {
+  font-size: 14px;
+}
+.rubric {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr auto;
+  gap: 4px 14px;
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+}
+.rubric span {
+  grid-area: 1/2;
+  justify-self: end;
+}
+.inferenceOutput {
+  padding: 15px;
+  background: var(--bg);
+  border-radius: 10px;
+  margin-top: 15px;
+}
+.inferenceOutput details {
+  margin-bottom: 12px;
+}
+.rangePlot {
+  position: relative;
+  height: 60px;
+  margin: 8px 0;
+}
+.rangePlot span,
+.rangePlot i,
+.rangePlot b {
+  position: absolute;
+  top: 22px;
+  background: var(--accent);
+}
+.rangePlot span {
+  height: 4px;
+  border-radius: 4px;
+}
+.rangePlot i {
+  background: none;
+  top: 5px;
+  padding-top: 36px;
+  width: 1px;
+  font-size: 13px;
+  color: var(--muted);
+  font-style: normal;
+}
+.rangePlot i:before {
+  content: "";
+  position: absolute;
+  height: 36px;
+  top: 0;
+  border-left: 1px dashed var(--muted);
+}
+.rangePlot b {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--bg);
+  border-radius: 50%;
+  transform: translate(-50%, -6px);
+}
+.referenceRow {
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+}
+.referenceRow button,
+.referenceRow small {
+  max-width: 100%;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 660px) {
+  .organize {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .organize .field {
+    margin: 6px 0;
+  }
+  .exercise {
+    padding: 12px;
+  }
+  .studyLine button {
+    padding: 5px;
+  }
+  .reviewTabs,
+  .selfCheck .tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .reviewTabs button,
+  .selfCheck .tabs button {
+    justify-content: center;
+  }
+  .selfCheck .tabs button:last-child {
+    grid-column: 1/-1;
+  }
+}
+.deltaChart {
+  margin: 12px 0;
+  padding: 12px;
+  background: var(--bg);
+  border-radius: 10px;
+}
+.deltaBars {
+  display: flex;
+  align-items: flex-end;
+  height: 62px;
+  border-bottom: 1px solid var(--line);
+  margin-top: 10px;
+  gap: 2px;
+}
+.deltaBars span {
+  flex: 1;
+  background: var(--accent);
+  opacity: 0.8;
+  border-radius: 3px 3px 0 0;
+}
+.deltaChart details {
+  margin-top: 10px;
+}
+.deltaChart .tableFrame {
+  max-width: 100%;
+  overflow-x: auto;
+}

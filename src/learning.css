@@ -1,0 +1,197 @@
+.learningCard > h3 svg,
+.learningCard .bar h3 svg,
+.learningCard summary svg {
+  color: var(--accent);
+}
+.learningCard .bar h3 {
+  gap: 7px;
+}
+.learningCard .footer {
+  margin-bottom: 0;
+}
+.learningCard {
+  scroll-margin: 20px;
+}
+.learningCard .auditRow {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  text-align: left;
+  gap: 14px;
+  width: 100%;
+  padding: 15px 3px;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+}
+.auditRow small {
+  margin-top: 3px;
+}
+.auditRow svg {
+  color: var(--muted);
+  width: 16px;
+}
+.matrixTable {
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+}
+.matrixTable :is(td, th) {
+  min-width: 0;
+  border-width: 0 1px 1px 0;
+  padding: 11px;
+  font-size: 14px;
+}
+.matrixTable th {
+  background: var(--bg);
+  font-size: 13px;
+}
+.matrixTable thead th {
+  color: var(--accent);
+  background: var(--soft);
+}
+.matrixTable :is(td, th):last-child {
+  border-right: 0;
+}
+.matrixTable tr:last-child td,
+.matrixTable tbody tr:last-child th {
+  border-bottom: 0;
+}
+.matrixTable td > div {
+  max-height: 170px;
+  overflow: auto;
+}
+.matrixTable th:first-child {
+  width: 58px;
+}
+.matrixTable .textlink {
+  font-size: 13px;
+}
+.statChoices .field {
+  margin: 4px 0;
+}
+.statChoices {
+  row-gap: 8px;
+}
+.candidate {
+  margin: 16px 0;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: linear-gradient(125deg, var(--soft), var(--bg));
+  border: 1px solid var(--line);
+}
+.candidate small {
+  margin-bottom: 6px;
+  color: var(--accent);
+}
+.candidate p {
+  color: var(--ink);
+  font-size: 14px;
+  margin: 7px 0;
+}
+.growthGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  align-items: start;
+  margin: 14px 0;
+}
+.growthItem {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  border-radius: 11px;
+}
+.growthItem > button {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px;
+  align-items: center;
+  text-align: left;
+  min-height: 105px;
+  padding: 13px;
+}
+.growthItem > button > span:last-of-type {
+  grid-area: 1/2;
+  font-size: 13px;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.cells,
+.growthItem button small {
+  grid-column: span 2;
+}
+.cells {
+  display: flex;
+  gap: 5px;
+}
+.cells i {
+  height: 6px;
+  background: var(--line);
+  flex: 1;
+  border-radius: 4px;
+}
+.cells i.filled {
+  background: var(--accent);
+}
+.checkList {
+  padding: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.checkList .row {
+  gap: 7px;
+  margin-bottom: 5px;
+  flex-wrap: nowrap;
+}
+.checkList svg {
+  color: var(--accent);
+  width: 16px;
+}
+.reviewList {
+  border-top: 1px solid var(--line);
+  margin-top: 16px;
+  padding-top: 14px;
+}
+.reviewList > div {
+  border-left: 3px solid var(--accent);
+  margin-top: 14px;
+  padding-left: 12px;
+}
+.handout {
+  white-space: pre-wrap;
+  background: var(--bg);
+  font: inherit;
+  font-size: 14px;
+  padding: 15px;
+  border-radius: 10px;
+  max-height: 340px;
+  overflow: auto;
+}
+@media (max-width: 1180px) and (min-width: 781px), (max-width: 565px) {
+  .growthGrid {
+    grid-template-columns: 1fr;
+  }
+  .learningCard .auditRow {
+    gap: 7px;
+  }
+  .auditRow .tag {
+    font-size: 12px;
+    padding: 3px 5px;
+  }
+  .matrixTable :is(td, th) {
+    font-size: 13px;
+    padding: 7px;
+  }
+  .matrixTable th:first-child {
+    width: 43px;
+  }
+  .oralTabs button {
+    font-size: 13px;
+    padding: 5px 1px;
+  }
+  .statChoices {
+    grid-template-columns: 1fr;
+  }
+}

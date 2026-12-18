@@ -1,0 +1,144 @@
+.teacher {
+  max-width: 1000px;
+  margin: auto;
+}
+.teacher :is(h1, h2),
+.handin .field > span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.teacher h1 svg {
+  height: 32px;
+  width: 32px;
+  color: var(--accent);
+}
+.teacher .gate {
+  max-width: 540px;
+  margin: 30px auto;
+}
+.teacher .bar {
+  margin: 15px 0;
+}
+.teacher .bar select {
+  max-width: 60%;
+}
+.teacher .classPulse,
+.miniLevels {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+.classPulse div,
+.miniLevels span {
+  background: var(--soft);
+  border-radius: 12px;
+  padding: 15px;
+}
+.classPulse b {
+  font-size: 25px;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.miniLevels {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.miniLevels span {
+  font-size: 13px;
+  padding: 8px;
+  text-align: center;
+  color: var(--accent);
+}
+.submissionRow {
+  display: grid;
+  grid-template-columns: minmax(50px, 14%) 1fr auto;
+  text-align: left;
+  width: 100%;
+  padding: 16px 8px;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  margin-top: 10px;
+}
+.submissionRow b {
+  color: var(--accent);
+}
+.submissionRow small {
+  margin-top: 5px;
+}
+.reviewPreview {
+  background: var(--bg);
+  padding: 16px;
+  border-radius: 12px;
+  margin: 12px 0;
+  max-height: 480px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.reviewPreview p {
+  white-space: pre-wrap;
+  color: var(--ink);
+  font-size: 14px;
+  margin: 5px 0 14px;
+}
+.reviewPreview b {
+  font-size: 14px;
+  color: var(--accent);
+}
+.handin details {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.handin .primary {
+  margin: 10px 0;
+}
+@media (max-width: 650px) {
+  .teacher .classPulse,
+  .miniLevels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .teacher .bar select {
+    max-width: 100%;
+  }
+  .submissionRow {
+    grid-template-columns: 1fr auto;
+  }
+  .submissionRow span:nth-child(2) {
+    grid-row: 2;
+    grid-column: span 2;
+  }
+  .teacher h1 {
+    font-size: 23px;
+  }
+}
+.stageDots {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+.stageDots span {
+  color: var(--accent);
+  font-size: 12px;
+  padding: 3px 7px;
+  background: var(--soft);
+  border-radius: 6px;
+}
+.stageChart > div {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 6px 16px;
+  align-items: center;
+  font-size: 14px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.stageChart small {
+  grid-column: 1/-1;
+}
+.stageChart progress {
+  width: 100%;
+  min-width: 0;
+  accent-color: var(--accent);
+}

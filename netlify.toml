@@ -1,5 +1,13 @@
-# This file tells Netlify where to find your serverless functions.
-# It should be placed in the root directory of your project.
+[build]
+  command = "npm run build"
+  publish = "dist"
 
-[functions]
-  directory = "functions"
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Content-Security-Policy = "default-src 'self'; worker-src 'self' blob:; script-src 'self' https://accounts.google.com/gsi/client; connect-src 'self' https://api.crossref.org https://accounts.google.com/gsi/ https://www.googleapis.com https://openidconnect.googleapis.com https://oauth2.googleapis.com/revoke https://docs.googleapis.com https://sheets.googleapis.com; frame-src https://accounts.google.com/gsi/; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; object-src 'none'; base-uri 'none'; frame-ancestors 'none'"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Cross-Origin-Opener-Policy = "same-origin-allow-popups"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"

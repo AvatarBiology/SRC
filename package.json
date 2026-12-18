@@ -1,8 +1,35 @@
 {
-  "name": "secure-gemini-proxy",
-  "version": "1.0.0",
-  "description": "A secure proxy for Gemini API calls, designed for the science fair tutor project.",
+  "name": "src-research-studio",
+  "version": "2.9.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node offline.mjs",
+    "test": "vitest run src",
+    "e2e": "playwright test",
+    "preview": "vite preview"
+  },
   "dependencies": {
-    "node-fetch": "^2.6.7"
+    "idb": "^8.0.3",
+    "jose": "^6.3.1",
+    "jstat": "^1.9.6",
+    "lucide-react": "^0.577.0",
+    "papaparse": "^5.7.2",
+    "pdfjs-dist": "^6.5.438",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "zod": "^4.3.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.59.0",
+    "@types/node": "^24.0.0",
+    "@types/papaparse": "^5.5.3",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3",
+    "vite": "^8.0.0",
+    "vitest": "^4.1.0"
   }
 }

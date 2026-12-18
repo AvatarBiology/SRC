@@ -1,0 +1,116 @@
+.tracePath {
+  display: grid;
+  justify-items: center;
+  gap: 0;
+  margin: 0 auto 10px;
+  max-width: 92%;
+  overflow-wrap: anywhere;
+}
+.tracePath details,
+.bridge {
+  padding: 12px 15px;
+  border-radius: 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  max-width: 100%;
+  min-width: 0;
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+.tracePath details {
+  width: 100%;
+  position: relative;
+  margin: 12px 0 0;
+  text-align: left;
+}
+.tracePath details:before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  height: 13px;
+  left: 50%;
+  border-left: 2px solid var(--accent);
+}
+.tracePath summary {
+  font-size: 14px;
+}
+.bridge small,
+.traceIssue small {
+  display: block;
+  margin-top: 6px;
+}
+.traceIssue {
+  width: 100%;
+  background: var(--card);
+  border: 1px solid var(--line);
+  text-align: left;
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8px 14px 12px;
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+.traceIssue small {
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.traceIssue:hover {
+  background: var(--soft);
+}
+.versions .pair > * {
+  min-width: 0;
+  width: 100%;
+}
+.tracePath p,
+.bridge p {
+  white-space: pre-line;
+}
+.versions .bridge {
+  margin-top: 12px;
+}
+.rangeLine {
+  height: 2px;
+  margin: 22px 6px 18px;
+  position: relative;
+  background: var(--muted);
+}
+.rangeLine span,
+.rangeLine i {
+  position: absolute;
+  display: block;
+  background: var(--accent);
+  height: 16px;
+  border-radius: 4px;
+  top: -7px;
+}
+.rangeLine i {
+  height: 22px;
+  width: 3px;
+  top: -10px;
+  background: var(--ink);
+  box-shadow: 0 0 0 1px var(--card);
+}
+.freq {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin: 12px 0;
+  gap: 4px;
+  font-size: 14px;
+}
+.freq i {
+  display: block;
+  flex-shrink: 0;
+  background: var(--accent);
+  height: 6px;
+  border-radius: 6px;
+  order: 4;
+}
+.freq:after {
+  content: "";
+  flex-basis: 100%;
+  order: 3;
+  height: 0;
+}

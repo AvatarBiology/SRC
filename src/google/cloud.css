@@ -1,0 +1,246 @@
+.cloudPanel {
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--line));
+  background: linear-gradient(125deg, var(--card) 50%, var(--soft));
+}
+.exportBox {
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+  padding-top: 6px;
+}
+.exportProject {
+  font-size: 14px;
+}
+.outputSection {
+  padding: 16px 0;
+}
+.outputTypes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 14px 0;
+}
+.outputTypes button {
+  justify-content: flex-start;
+  text-align: left;
+  padding: 15px;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+.outputTypes button[aria-pressed="true"] {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.outputTypes button > svg {
+  margin-left: auto;
+  color: var(--accent);
+}
+.outputTypes span {
+  border-radius: 12px;
+  background: #dceafa;
+  color: #295caa;
+  padding: 10px;
+  display: flex;
+}
+.outputTypes button + button span {
+  background: #ddefe5;
+  color: #176847;
+}
+.outputChoices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 7px;
+  margin: 14px 0 20px;
+}
+.outputChoices label {
+  padding: 8px 10px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  margin: 0;
+  font-size: 14px;
+}
+.outputChoices small {
+  margin-left: auto;
+}
+.outputChoices label:has(:checked) {
+  background: var(--soft);
+  border-color: var(--accent);
+}
+.outputChoices label:has(:disabled) {
+  opacity: 0.65;
+  cursor: default;
+}
+.outputSection dialog {
+  width: min(730px, 94vw);
+}
+.exportTitle {
+  margin-top: 16px;
+  font-weight: bold;
+}
+.docPreview,
+.tablePreview {
+  background: var(--bg);
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin: 12px 0;
+  max-height: 39vh;
+  overflow: auto;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.docPreview {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.tablePreview th {
+  background: var(--accent);
+  color: var(--card);
+  min-width: 140px;
+}
+.tablePreview td {
+  white-space: pre-wrap;
+}
+.localFiles {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin: 15px 0;
+}
+.localFiles button {
+  white-space: normal;
+  font-size: 13px;
+  padding: 7px 10px;
+}
+@media (max-width: 620px) {
+  .outputTypes {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .outputTypes button {
+    padding: 10px;
+  }
+  .outputChoices {
+    grid-template-columns: 1fr 1fr;
+  }
+  .outputChoices label {
+    padding: 6px;
+    gap: 4px;
+    font-size: 13px;
+    flex-wrap: wrap;
+  }
+}
+.cloudPanel > .bar > .row {
+  flex-wrap: nowrap;
+  gap: 14px;
+  min-width: 0;
+}
+.cloudPanel > .bar > .row > div,
+.cloudList div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.cloudPanel > small {
+  margin-top: 12px;
+}
+.cloudPanel .notice {
+  margin: 14px 0 0;
+}
+.cloudBadge {
+  display: inline-block;
+  border-radius: 20px;
+  padding: 5px 13px;
+  background: var(--soft);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+}
+.cloudInfo,
+.cloudTarget {
+  display: flex;
+  gap: 10px;
+  color: var(--muted);
+  margin-top: 18px;
+  align-items: flex-start;
+  font-size: 14px;
+}
+.cloudTarget {
+  margin-bottom: 16px;
+  color: var(--accent);
+}
+.cloudInfo svg,
+.cloudTarget svg {
+  margin-top: 2px;
+}
+.cloudGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 18px 0 0;
+}
+.cloudCard {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--card);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+.cloudCard button {
+  margin-top: auto;
+}
+.cloudCard label {
+  width: 100%;
+}
+.cloudCard h3 svg,
+.cloudLink.active svg {
+  color: var(--accent);
+}
+.cloudActions {
+  margin-top: 16px;
+  gap: 2px;
+}
+.cloudActions button {
+  color: var(--muted);
+  font-size: 14px;
+}
+.cloudList > .bar {
+  border-bottom: 1px solid var(--line);
+  padding: 16px 0;
+}
+.cloudList > .bar > div {
+  flex: 1;
+  min-width: 130px;
+}
+.cloudList button {
+  font-size: 14px;
+}
+.signin {
+  min-height: 42px;
+  max-width: 100%;
+}
+.dialog,
+dialog {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  .cloudGrid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 480px) {
+  .tools .cloudLink {
+    display: none;
+  }
+  .tools .cloudLink.active {
+    display: flex;
+  }
+}
+@media (max-width: 375px) {
+  .tools .cloudLink.active {
+    display: none;
+  }
+}

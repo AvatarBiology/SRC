@@ -103,6 +103,7 @@ test("手機日誌延續與搜尋，追問跟著正在編輯的紀錄", async ({
   await expect(p.locator(".logChoice")).toHaveCount(1);
   await p.locator(".logChoice").click();
   await expect(p.getByLabel("我的思考")).toHaveValue("這是第一筆的提問草稿");
+  await expect(p.locator("#log-raw")).toBeFocused();
   await p.getByLabel("搜尋日誌").press("ControlOrMeta+a");
   await p.getByLabel("搜尋日誌").press("Backspace");
   await expect(p.locator(".logChoice")).toHaveCount(2);

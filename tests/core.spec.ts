@@ -196,6 +196,16 @@ for (const offline of [false, true]) {
         "SRC_PRIVATE_TEST_TEXT",
       );
       expect(requests).toEqual([]);
+      await p.getByText("比較兩次 PDF 預檢").click();
+      await click(p, "保留本次預檢摘要");
+      await p
+        .getByLabel("選擇預檢檔案")
+        .setInputFiles({
+          name: "again.pdf",
+          mimeType: "application/pdf",
+          buffer: pdf,
+        });
+      await expect(p.getByText("前版 4 頁 → 本版 4 頁")).toBeVisible();
       await click(p, "清除檢查");
       await expect(p.locator(".findings")).toHaveCount(0);
       await p.getByLabel("選擇預檢檔案").setInputFiles({

@@ -1,3 +1,4 @@
+import { Cases, Feedback, areaName } from "./Beta";
 import { reconcile } from "./trace";
 import { Teacher } from "./Teacher";
 import { GraduationCap } from "lucide-react";
@@ -494,7 +495,7 @@ function App() {
             {temporary ? "共用電腦暫存中" : "儲存與隱私"}
             <ChevronRight />
           </button>
-          <small>SRC　/　2.9 BETA · 教師測試站</small>
+          <small>SRC　/　2.9.1 BETA · 教師測試站</small>
         </div>
       </aside>
       <div className="shell">
@@ -556,6 +557,12 @@ function App() {
           </div>
         </header>
         <main className={page === 4 ? "studio" : ""}>
+          <div className="bar betaTools">
+            <small>2.9.1 BETA · 教師測試站</small>
+            <Feedback
+              area={areaName(pages[page], page === 4 ? p : undefined)}
+            />
+          </div>
           {problem && (
             <div role="alert" className="notice warn">
               {problem} <button onClick={() => goto(3)}>前往備份</button>
@@ -655,8 +662,8 @@ function App() {
                 <h2>探索範例</h2>
                 <small>開啟一份可以編輯的副本</small>
               </div>
-                <p className="notice">教師測試站 · 請使用模擬資料。正式站的本機專案不會自動帶入。</p>
-                <section className="pair samples">
+              <Cases add={add} />
+              <section className="pair samples">
                 {samples.map(([name, track, method], i) => (
                   <button
                     className="sample"

@@ -70,7 +70,7 @@ test("來源、日誌、證據、統計及小論文規範", async ({ page: p }) 
   await expect(p.locator(".stats")).toContainText("平均值2");
   await click(p, "成果發表");
   await p.getByLabel(/投稿 PDF/).fill("9");
-  await expect(p.getByText(/至少 3 篇/)).toBeVisible();
+  await expect(p.locator(".notice.warn").filter({hasText:/至少 3 篇/})).toBeVisible();
   await click(p, "口試練習");
   await p.getByLabel("我的回答").fill("說明");
   await click(p, "下一題");

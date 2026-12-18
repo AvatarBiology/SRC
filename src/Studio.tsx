@@ -1,3 +1,4 @@
+import { Preparation } from "./Preparation";
 import { Audit, Ideas, type Jump } from "./TraceTools";
 import { openAt } from "./Library";
 import { alignment } from "./phase";
@@ -257,6 +258,7 @@ function Review({ p, set, go, save }: StageProps) {
           </button>
         ))}
       </div>
+      <Preparation p={p} set={set} save={save} />
       <div hidden={current !== 1}>
         <Submission p={p} set={set} save={save} />
       </div>

@@ -870,6 +870,7 @@ td {
     padding-bottom: 28px;
   }
 }
+.betaTools{margin-bottom:12px}.betaTools button{font-size:14px}@media print{.betaTools{display:none}}
 @media (max-width: 1040px) {
   .side {
     display: none;

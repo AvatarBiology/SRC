@@ -1,3 +1,4 @@
+import { CompareFiles } from "./Preparation";
 import { useEffect, useRef, useState } from "react";
 import { FileSearch, ArrowRight, Upload } from "lucide-react";
 import { type Edit, Field } from "./common";
@@ -17,6 +18,7 @@ export function Preflight({
   useEffect(() => () => pending.current?.abort(), []);
   const paper = p.track === "小論文";
   const gaps = readiness(p);
+  const findings = pages.length ? inspect(p, pages, title) : [];
   async function read(file: File) {
     show([]);
     name("");
@@ -117,7 +119,7 @@ export function Preflight({
               />
             )}
             <section className="findings" aria-label="文件比對結果">
-              {inspect(p, pages, title).map((v) => (
+              {findings.map((v) => (
                 <div key={v.label}>
                   <span
                     className={"tag " + (v.status === "核對" ? "warn" : "")}
@@ -144,6 +146,9 @@ export function Preflight({
             </small>
           </>
         )}
+        <div hidden={!pages.length}>
+          <CompareFiles items={findings} count={pages.length} />
+        </div>
       </section>
       <details className="box" open={gaps.length > 0}>
         <summary>研究歷程回查 · {gaps.length} 項待補</summary>

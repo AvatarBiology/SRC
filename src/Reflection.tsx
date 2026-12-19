@@ -1,3 +1,4 @@
+import { finalProbe } from "./priorities";
 import { useState } from "react";
 import {
   ArrowRight,
@@ -25,6 +26,8 @@ export function Defense({ p, save, set }: Edit) {
   const [i, choose] = useState(0);
   const f = p.f,
     contextKey = "oralcontext" + i,
+    deep = "deepask" + i,
+    last = "deepreply" + i,
     k = "oral" + i,
     q = "asked" + i,
     r = "reply" + i,
@@ -38,7 +41,8 @@ export function Defense({ p, save, set }: Edit) {
   const asked = f[q] || (answer ? oral[i] : live),
     follow = f[t] || probeAnswer(answer, i, p, context);
   const locked = !!(reply || answer);
-  const ready = ok(answer) && ok(reply);
+  const extended = !!f[deep];
+  const ready = ok(answer) && ok(reply) && (!extended || ok(f[last]));
   const entry =
     "口試練習 · " +
     defenseNames[i] +
@@ -49,7 +53,8 @@ export function Defense({ p, save, set }: Edit) {
     "\n追問　" +
     follow +
     "\n" +
-    reply;
+    reply +
+    (extended ? "\n第二次追問　" + f[deep] + "\n" + (f[last] || "") : "");
   return (
     <section className="box learningCard" tabIndex={-1} id="defense">
       <div className="bar">
@@ -121,6 +126,7 @@ export function Defense({ p, save, set }: Edit) {
       )}
       <Field
         label="我的回答"
+        readOnly={extended}
         value={answer}
         on={(v) =>
           save({
@@ -143,6 +149,7 @@ export function Defense({ p, save, set }: Edit) {
           </div>
           <Field
             label="回應追問"
+            readOnly={extended}
             value={reply}
             on={(v) =>
               save({
@@ -155,12 +162,50 @@ export function Defense({ p, save, set }: Edit) {
               })
             }
           />
+          {extended ? (
+            <div className="mentorHint">
+              <b>第二次追問</b>
+              <p>{f[deep]}</p>
+              <Field
+                label="補充答辯"
+                value={f[last]}
+                on={(v) => set(last, v)}
+              />
+              <small>本題沿用上一步的回答。返回修改會清除補充答辯。</small>
+              <button
+                className="textlink"
+                onClick={() => {
+                  if (
+                    f[last] &&
+                    !confirm("清除這次補充答辯，返回修改前兩段回答？")
+                  )
+                    return;
+                  const fields = { ...f };
+                  delete fields[deep];
+                  delete fields[last];
+                  save({ f: fields });
+                }}
+              >
+                返回修改前兩段
+              </button>
+            </div>
+          ) : (
+            ready && (
+              <button
+                className="textlink"
+                onClick={() => set(deep, finalProbe(i, reply))}
+              >
+                再追問一次（選練）
+              </button>
+            )
+          )}
           <button
             className="secondary"
             disabled={!ready || entry.length > 40000}
             onClick={() => {
               const fields = { ...f };
-              for (const key of [k, r, q, t, contextKey]) delete fields[key];
+              for (const key of [k, r, q, t, contextKey, deep, last])
+                delete fields[key];
               fields["archived" + i] = "yes";
               save({
                 decisions: [

@@ -43,6 +43,9 @@ test("兩端送審、班級比較、回饋、鎖定與跨裝置還原", async ({
   const oral = s.getByLabel("附上最近一次完整答辯");
   await expect(oral).not.toBeChecked();
   await oral.check();
+  const directions = s.getByLabel("附上優先核對方向");
+  await expect(directions).not.toBeChecked();
+  await directions.check();
   const packet = async (help: string) => {
     await s.getByLabel("這次需要協助的地方").fill(help);
     await click(s, "預覽送審內容");
@@ -64,11 +67,18 @@ test("兩端送審、班級比較、回饋、鎖定與跨裝置還原", async ({
   await click(t, "確認匯入本班");
   await expect(t.locator(".submissionRow")).toHaveCount(1);
   await expect(t.locator(".teacher")).toContainText("主動求助 · 1 份待審");
+  await t.getByText(/全班優先核對方向 · 1 份有分享/).click();
+  await click(t, "問題與判準 · 1 份");
+  await expect(t.getByLabel("審閱狀態")).toHaveValue("核對 · 問題與判準");
+  await expect(t.locator(".submissionRow")).toHaveCount(1);
   await click(t, "只看求助專案");
   await click(t, "顯示全部");
   await upload.setInputFiles(first);
   await expect(t.getByRole("alert")).toContainText("已經匯入");
   await t.locator(".submissionRow").click();
+  await t.getByText("依核對方向加入下一步").click();
+  await click(t, "選一個觀察指標，說明看到什麼結果會讓你改變判斷。");
+  await expect(t.getByLabel("下一步行動")).toHaveValue(/觀察指標/);
   await t.getByText("回看答辯，指定下一輪練習").click();
   await click(t, "用最強的反例重寫結論，說明適用範圍。");
   await expect(t.getByLabel("下一步行動")).toHaveValue(/反例/);

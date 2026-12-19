@@ -94,7 +94,7 @@ export function portfolioParts(p: Project): Part[] {
     "最近一次修訂紀錄",
   ];
   return [
-    ...sections(p).filter((x) => selected.includes(x.name)),
+    ...sections(p, false).filter((x) => selected.includes(x.name)),
     {
       name: "問題與設計版本",
       text: (p.drafts || [])

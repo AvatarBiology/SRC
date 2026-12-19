@@ -1,3 +1,4 @@
+import { priorities, visibleIssues, coaching } from "./priorities";
 import { useState } from "react";
 import { type Edit, Field, Check } from "./common";
 import {
@@ -8,7 +9,7 @@ import {
   testsOfIdea,
   planKey,
 } from "./model";
-import { audit, type Issue, differentPlan } from "./trace";
+import { type Issue, differentPlan } from "./trace";
 import { excerpt } from "./mentor";
 import { differences } from "./phase";
 import { versionName } from "./History";
@@ -299,13 +300,7 @@ export function Notes({ p, c, edit }: Args) {
 }
 export type Jump = (issue: Issue) => void;
 export function Audit({ p, jump }: { p: Project; jump: Jump }) {
-  const issues = audit(p).filter(
-    (v) =>
-      !(
-        p.f.hide_ideas === "yes" &&
-        (v.section === "假說" || v.target === "claim-idea")
-      ) && !(p.f.hide_synthesis === "yes" && v.target === "synthesis"),
-  );
+  const issues = visibleIssues(p);
   const [group, select] = useState(-1),
     [max, more] = useState(6);
   const stage = issues.some((v) => v.stage === group) ? group : -1;
@@ -321,6 +316,22 @@ export function Audit({ p, jump }: { p: Project; jump: Jump }) {
       </small>
       {issues.length > 0 ? (
         <>
+          {stage === -1 && (
+            <div className="mentorHint">
+              <b>建議先核對</b>
+              <small>
+                優先檢查安全、問題與方法，再回查證據。每個方向先列一處，最多三項。
+              </small>
+              {priorities(issues).map(({ topic, issue }) => (
+                <div key={topic}>
+                  <button className="textlink" onClick={() => jump(issue)}>
+                    前往核對 · {topic} ↗
+                  </button>
+                  <p>{coaching[topic]}</p>
+                </div>
+              ))}
+            </div>
+          )}
           {issues.length > 5 && (
             <label className="field">
               依階段查看

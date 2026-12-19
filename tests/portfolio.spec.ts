@@ -15,6 +15,15 @@ test("評審反證與歷程摘錄只含勾選的內容", async ({ page: p }) => 
     /其他解釋|保留這筆反證|重新核對/,
   );
   await p.getByLabel("回應追問", { exact: true }).fill("補充反例<em>不同</em>");
+  await click("再追問一次（選練）");
+  await expect(p.locator("#defense")).toContainText("一個適用和一個不適用");
+  await expect(
+    p.getByRole("button", { name: "保存這輪並重新練習" }),
+  ).toBeDisabled();
+  await p.getByLabel("補充答辯").fill("只適用於晴天");
+  await click("下一題");
+  await click("上一題");
+  await expect(p.getByLabel("補充答辯")).toHaveValue("只適用於晴天");
   await click("保存這輪並重新練習");
   await click("學習回顧");
   await p.getByText("製作研究歷程摘錄").click();
@@ -26,5 +35,6 @@ test("評審反證與歷程摘錄只含勾選的內容", async ({ page: p }) => 
   await click("下載可列印摘錄");
   const html = readFileSync(await (await d).path(), "utf8");
   expect(html).toContain("補充反例&lt;em&gt;");
+  expect(html).toContain("只適用於晴天");
   expect(html).not.toContain("<h2>研究問題");
 });

@@ -55,6 +55,7 @@ export function Field({
   value,
   on,
   placeholder = "",
+  readOnly = false,
   small = false,
   type,
   limit,
@@ -64,6 +65,7 @@ export function Field({
   value?: string;
   on: (v: string) => void;
   placeholder?: string;
+  readOnly?: boolean;
   small?: boolean;
   type?: string;
   limit?: number;
@@ -77,6 +79,7 @@ export function Field({
           id={id}
           value={value ?? ""}
           type={type || "text"}
+          readOnly={readOnly}
           maxLength={limit || 40000}
           placeholder={placeholder}
           onChange={(e) => on(e.target.value)}
@@ -85,6 +88,7 @@ export function Field({
         <textarea
           id={id}
           value={value ?? ""}
+          readOnly={readOnly}
           maxLength={limit || 40000}
           placeholder={placeholder}
           rows={3}

@@ -1,3 +1,4 @@
+import { sharedTopics, topics, coaching } from "./priorities";
 import { oralLabel } from "./review";
 import { Pilot } from "./Pilot";
 import {
@@ -196,6 +197,32 @@ function Respond({
   return (
     <section className="box">
       <h3>個別指導</h3>
+      {sharedTopics(v.sections).length > 0 && (
+        <details className="versions">
+          <summary>依核對方向加入下一步</summary>
+          <small>
+            以下為學生選擇分享的系統提示。請先核對送審內容，再選取建議加入行動草稿。
+          </small>
+          {sharedTopics(v.sections).map((topic) => {
+            const line = coaching[topic];
+            return (
+              <div key={topic}>
+                <b>{topic}</b>
+                <button
+                  className="textlink"
+                  disabled={
+                    action.includes(line) ||
+                    action.length + line.length + 1 > 4000
+                  }
+                  onClick={() => act([action, line].filter(Boolean).join("\n"))}
+                >
+                  {line}
+                </button>
+              </div>
+            );
+          })}
+        </details>
+      )}
       {v.sections.some((s) => s.name === oralLabel) && (
         <details className="versions">
           <summary>回看答辯，指定下一輪練習</summary>
@@ -368,10 +395,22 @@ function Board({ book, save, busy }: BoardProps) {
   const waiting = entries.filter(
     (e) => !e.reply && needs(e.packet.sections).length,
   );
+  const currentTopics = new Map(
+    entries.map((e) => [e, sharedTopics(e.packet.sections)]),
+  );
+  const groups = topics
+    .map((topic) => ({
+      topic,
+      count: entries.filter((e) => currentTopics.get(e)?.includes(topic))
+        .length,
+    }))
+    .filter((v) => v.count)
+    .sort((a, b) => b.count - a.count);
   const visible = entries.filter(
     (e) =>
       (filter === "全部" ||
         filter === state(e) ||
+        currentTopics.get(e)?.some((t) => filter === "核對 · " + t) ||
         (filter === "主動求助" && waiting.includes(e)) ||
         (filter === "已逾期" && overdue(e))) &&
       (e.packet.alias + " " + e.packet.title)
@@ -555,6 +594,33 @@ function Board({ book, save, busy }: BoardProps) {
               </button>
             </div>
           )}
+          {groups.length > 0 && (
+            <details className="box">
+              <summary>
+                全班優先核對方向 ·{" "}
+                {entries.filter((e) => currentTopics.get(e)?.length).length}{" "}
+                份有分享
+              </summary>
+              <p>
+                只統計各專案最新送審版本，可能同時列入多個方向。未分享或未列出不代表已掌握。點選方向篩選下方專案。
+              </p>
+              {groups.map(({ topic, count }) => (
+                <button
+                  key={topic}
+                  className="secondary"
+                  aria-pressed={filter === "核對 · " + topic}
+                  onClick={() => {
+                    find("");
+                    limit(
+                      filter === "核對 · " + topic ? "全部" : "核對 · " + topic,
+                    );
+                  }}
+                >
+                  {topic} · {count} 份
+                </button>
+              ))}
+            </details>
+          )}
           {absent.length > 0 && (
             <details className="box">
               <summary>尚未送審 · {absent.length}</summary>
@@ -624,7 +690,13 @@ function Board({ book, save, busy }: BoardProps) {
               value={filter}
               onChange={(e) => limit(e.target.value)}
             >
-              {["全部", ...outcomes, "已逾期", "主動求助"].map((k) => (
+              {[
+                "全部",
+                ...outcomes,
+                "已逾期",
+                "主動求助",
+                ...groups.map((g) => "核對 · " + g.topic),
+              ].map((k) => (
                 <option key={k}>{k}</option>
               ))}
             </select>
@@ -661,6 +733,9 @@ function Board({ book, save, busy }: BoardProps) {
                     </span>
                   ))}
                 </span>
+                {!!currentTopics.get(e)?.length && (
+                  <small>優先核對　{currentTopics.get(e)?.join("、")}</small>
+                )}
                 {!e.reply && !!needs(e.packet.sections).length && (
                   <small>希望協助　{needs(e.packet.sections).join("、")}</small>
                 )}

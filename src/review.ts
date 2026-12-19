@@ -1,3 +1,4 @@
+import { priorityLabel, priorities, visibleIssues } from "./priorities";
 import { conceptSummary, summaryLabel } from "./concepts";
 import { reflection, helpLabel } from "./study";
 import { z } from "zod";
@@ -25,7 +26,7 @@ export const packet = z
     levels: z.array(z.number().int().min(0).max(3)).length(6),
     sections: z
       .array(z.object({ name: code, text: z.string().max(16000) }).strict())
-      .max(12),
+      .max(13),
   })
   .strict();
 export type Packet = z.infer<typeof packet>;
@@ -102,10 +103,19 @@ export function evidenceSummary(p: Project) {
     .join("\n\n");
 }
 export const oralLabel = "最近一次完整答辯";
-export function sections(p: Project) {
+export function sections(p: Project, includePriorities = true) {
   const f = p.f;
   return [
     { name: "研究問題", text: f.question || "" },
+    {
+      name: priorityLabel,
+      text:
+        includePriorities && p.f.hide_audit !== "yes"
+          ? priorities(visibleIssues(p))
+              .map((v) => v.topic)
+              .join("\n")
+          : "",
+    },
     { name: helpLabel, text: reflection(p) },
     { name: summaryLabel, text: conceptSummary(p) },
     {

@@ -2,7 +2,7 @@ import { nonempty as ok, planKey, type Project, type Source } from "./model";
 import { overclaim, excerpt, sensitive } from "./mentor";
 import { validDoi } from "./crossref";
 import { differences } from "./phase";
-import { statKeys } from "./learning";
+import { statKeys, designAudit } from "./learning";
 import { linked } from "./guide";
 export const planOf = (p: Project) =>
   statKeys.map((k) => (p.f["stat_" + k] || "").slice(0, 300)) as [
@@ -209,6 +209,16 @@ export function audit(p: Project) {
       add("方法", "補上方法規劃與選擇理由，對照研究問題。", 2, planKey(p, i));
       break;
     }
+  if (p.logs.length || p.claims.length) {
+    const duplicate = designAudit(p).rows.find((r) => r.state === "內容重複");
+    if (duplicate)
+      add(
+        "方法",
+        "已有日誌或主張，但兩個設計欄位內容相同。" + duplicate.prompt,
+        2,
+        duplicate.key,
+      );
+  }
   if (!ok(f.result)) add("結果", "先用自己的話記下觀察結果。", 4, "result");
   if (!p.claims.length) add("主張", "新增一項可檢驗的主張。", 4, "map");
   const src = new Map(p.sources.map((s) => [s.id, s])),
@@ -245,6 +255,13 @@ export function audit(p: Project) {
         l = logs.get(id);
       if (s && (!ok(s.title) || !ok(s.finding)))
         add(label, "連結文獻缺少篇名或發現。", 1, "source-" + id);
+      else if (s && (!s.checked || !ok(s.locator)))
+        add(
+          label,
+          "已引用這份資料作為證據，請回到原文核對位置和適用範圍。",
+          1,
+          "source-" + id,
+        );
       if (!l) continue;
       const d = p.drafts?.find((v) => v.id === l.draftId);
       if (!ok(l.raw))

@@ -29,6 +29,10 @@ test("兩端送審、班級比較、回饋、鎖定與跨裝置還原", async ({
   await click(s, "還需要引導");
   await s.getByLabel("想請教的一件事").fill("如何設計公平的比較？");
   await click(s, "成果發表");
+  await click(s, "口試練習");
+  await s.getByLabel("我的回答", { exact: true }).fill("先核對日誌");
+  await s.getByLabel("回應追問", { exact: true }).fill("重新比較條件");
+  await click(s, "保存這輪並重新練習");
   await click(s, "送審回饋");
   await s.getByText("準備送審檔").click();
   await s.getByLabel("老師分配的代號").fill("A03");
@@ -36,6 +40,9 @@ test("兩端送審、班級比較、回饋、鎖定與跨裝置還原", async ({
   const include = s.getByLabel("附上自評與提問");
   await expect(include).not.toBeChecked();
   await include.check();
+  const oral = s.getByLabel("附上最近一次完整答辯");
+  await expect(oral).not.toBeChecked();
+  await oral.check();
   const packet = async (help: string) => {
     await s.getByLabel("這次需要協助的地方").fill(help);
     await click(s, "預覽送審內容");
@@ -62,6 +69,9 @@ test("兩端送審、班級比較、回饋、鎖定與跨裝置還原", async ({
   await upload.setInputFiles(first);
   await expect(t.getByRole("alert")).toContainText("已經匯入");
   await t.locator(".submissionRow").click();
+  await t.getByText("回看答辯，指定下一輪練習").click();
+  await click(t, "用最強的反例重寫結論，說明適用範圍。");
+  await expect(t.getByLabel("下一步行動")).toHaveValue(/反例/);
   await t.getByText("按研究判準給回饋").click();
   await click(t, "能照例子做");
   await click(t, "加入下一步草稿");

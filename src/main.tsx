@@ -495,7 +495,7 @@ function App() {
             {temporary ? "共用電腦暫存中" : "儲存與隱私"}
             <ChevronRight />
           </button>
-          <small>SRC　/　2.9.1 BETA · 教師測試站</small>
+          <small>SRC　/　2.9.2 BETA · 教師測試站</small>
         </div>
       </aside>
       <div className="shell">
@@ -558,7 +558,7 @@ function App() {
         </header>
         <main className={page === 4 ? "studio" : ""}>
           <div className="bar betaTools">
-            <small>2.9.1 BETA · 教師測試站</small>
+            <small>2.9.2 BETA · 教師測試站</small>
             <Feedback
               area={areaName(pages[page], page === 4 ? p : undefined)}
             />

@@ -1,3 +1,4 @@
+import { oralLabel } from "./review";
 import { Pilot } from "./Pilot";
 import {
   needs,
@@ -195,6 +196,31 @@ function Respond({
   return (
     <section className="box">
       <h3>個別指導</h3>
+      {v.sections.some((s) => s.name === oralLabel) && (
+        <details className="versions">
+          <summary>回看答辯，指定下一輪練習</summary>
+          <p style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
+            {v.sections.find((s) => s.name === oralLabel)?.text}
+          </p>
+          <small>選取一項加入下一步草稿，可再編輯。</small>
+          {[
+            "指出一筆可查證的紀錄，分開說明觀察與推論。",
+            "用最強的反例重寫結論，說明適用範圍。",
+            "比較兩種可能解釋，說明還缺哪項證據。",
+          ].map((line) => (
+            <button
+              className="textlink"
+              key={line}
+              disabled={
+                action.includes(line) || action.length + line.length + 1 > 4000
+              }
+              onClick={() => act([action, line].filter(Boolean).join("\n"))}
+            >
+              {line}
+            </button>
+          ))}
+        </details>
+      )}
       <details className="box">
         <summary>按研究判準給回饋</summary>
         {v.sections.find((s) => s.name === helpLabel) && (

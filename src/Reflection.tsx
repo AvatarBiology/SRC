@@ -13,11 +13,18 @@ import { type Edit, Field, Check } from "./common";
 import { nonempty as ok, today, type Project, stages } from "./model";
 import { oral } from "./guide";
 import { excerpt } from "./mentor";
-import { defenseNames, question, probeAnswer, learning } from "./learning";
+import {
+  defenseNames,
+  contextualProbe,
+  question,
+  probeAnswer,
+  learning,
+} from "./learning";
 
 export function Defense({ p, save, set }: Edit) {
   const [i, choose] = useState(0);
   const f = p.f,
+    contextKey = "oralcontext" + i,
     k = "oral" + i,
     q = "asked" + i,
     r = "reply" + i,
@@ -25,8 +32,11 @@ export function Defense({ p, save, set }: Edit) {
   const answer = f[k] || "",
     reply = f[r] || "",
     live = question(p, i);
+  const context = !(answer || reply)
+    ? contextualProbe(p, i)
+    : (f[contextKey] ?? (f[q] && f[q] !== live ? "" : contextualProbe(p, i)));
   const asked = f[q] || (answer ? oral[i] : live),
-    follow = f[t] || probeAnswer(answer, i, p);
+    follow = f[t] || probeAnswer(answer, i, p, context);
   const locked = !!(reply || answer);
   const ready = ok(answer) && ok(reply);
   const entry =
@@ -75,7 +85,7 @@ export function Defense({ p, save, set }: Edit) {
           </button>
         ))}
       </div>
-      {(i === 2 || i === 3) && p.claims.length > 1 && (
+      {(i === 2 || i === 3) && p.claims.length > 1 && !locked && (
         <label className="field">
           指定口試主張
           <select
@@ -98,6 +108,12 @@ export function Defense({ p, save, set }: Edit) {
         <small>評審提問　{String(i + 1).padStart(2, "0")}</small>
         <strong>{asked}</strong>
       </div>
+      {locked &&
+        (i === 2 || i === 3) &&
+        p.claims.length > 1 &&
+        live === asked && (
+          <small>本輪已固定主張。保存本輪或清空兩次回答即可換題。</small>
+        )}
       {locked && live !== asked && (
         <small>
           目前保留作答時的原題。完成這輪或清空回答後，題目會依最新研究內容更新。
@@ -111,6 +127,7 @@ export function Defense({ p, save, set }: Edit) {
             f: {
               ...f,
               [k]: v,
+              ...(v || reply ? { [contextKey]: context } : {}),
               [q]: v || reply ? asked : "",
               [t]: reply ? follow : "",
             },
@@ -143,7 +160,7 @@ export function Defense({ p, save, set }: Edit) {
             disabled={!ready || entry.length > 40000}
             onClick={() => {
               const fields = { ...f };
-              for (const key of [k, r, q, t]) delete fields[key];
+              for (const key of [k, r, q, t, contextKey]) delete fields[key];
               fields["archived" + i] = "yes";
               save({
                 decisions: [

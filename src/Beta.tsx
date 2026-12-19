@@ -44,7 +44,7 @@ export function Feedback({ area }: { area: string }) {
       ?.at(-1)
       ?.replace("Version", "Safari") || "未辨識";
   const data = {
-    版本: "SRC 2.9.1 BETA",
+    版本: "SRC 2.9.2 BETA",
     日期: today(),
     位置: area,
     功能: feature,

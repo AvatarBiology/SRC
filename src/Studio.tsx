@@ -1,3 +1,4 @@
+import { Portfolio, RuleGuide } from "./Portfolio";
 import { Preparation } from "./Preparation";
 import { Audit, Ideas, type Jump } from "./TraceTools";
 import { openAt } from "./Library";
@@ -292,6 +293,7 @@ function Review({ p, set, go, save }: StageProps) {
               目前填寫的資料未觸發提醒，仍須人工確認正式文件。
             </div>
           )}
+          <RuleGuide p={p} />
           <h4>待人工核對</h4>
           <small>
             變更研究內容、書目、主張或頁數後，系統會清除勾選，請依最新版本重查。
@@ -313,6 +315,7 @@ function Review({ p, set, go, save }: StageProps) {
         <Defense p={p} set={set} save={save} />
       </div>
       <div hidden={current !== 3}>
+        <Portfolio key={p.id} p={p} />
         <Rubric p={p} go={go} />
         <Field
           label="學習反思與個人貢獻"

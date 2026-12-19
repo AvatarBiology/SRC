@@ -346,7 +346,9 @@ export function question(p: Project, i: number) {
       ? target
         ? "「" +
           excerpt(target, 28) +
-          "」和你的主張有何衝突？你會縮小哪個結論的範圍？"
+          "」和你提出的「" +
+          excerpt(c.statement, 28) +
+          "」這項主張有何衝突？你會縮小哪個結論的範圍？"
         : "要推翻「" + excerpt(c.statement) + "」，最需要哪種反例？"
       : "",
     decision
@@ -357,9 +359,47 @@ export function question(p: Project, i: number) {
   ][i];
   return prompt || oral[i];
 }
-export function probeAnswer(answer: string, i: number, p?: Project) {
+export function contextualProbe(p: Project, i: number) {
+  const c = p.claims.find((v) => v.id === p.f.defenseclaim) || p.claims[0];
+  if (!c || (i !== 2 && i !== 3)) return "";
+  const h = p.ideas?.find((v) => v.id === c.ideaId);
+  if (c.stale || h?.stale)
+    return "研究依據已變更。哪一筆資料需要重新核對？在確認以前，你會暫時撤回哪一句推論？";
+  if (i === 3) {
+    if (c.against.length) {
+      return c.response?.trim()
+        ? "你寫過「" +
+            excerpt(c.response) +
+            "」。這項回應能排除其他解釋嗎？請說出一個仍無法排除的可能。"
+        : "如果保留這筆反證，你會如何改寫原本的主張？請明確指出仍然適用的條件。";
+    }
+    if (h?.challenge.trim())
+      return (
+        "你曾提出「" +
+        excerpt(h.challenge) +
+        "」。觀察到這種情況時，會怎樣改變你對假說的判斷？"
+      );
+    return "找不到反例時，如何區分它真的很少見，還是你的取樣方式看不到它？";
+  }
+  if (!c.support.length)
+    return "目前主張尚未連到支持資料。哪些部分只能先當作推測？你會回哪裡補查？";
+  if (h?.timing === "事後探索")
+    return "這個想法是在看過結果後才提出的。你會如何用另一批資料獨立檢驗？";
+  if (c.limit.trim())
+    return (
+      "考慮你提到的「" + excerpt(c.limit) + "」，這筆證據無法支持哪種推論？"
+    );
+  return "";
+}
+export function probeAnswer(
+  answer: string,
+  i: number,
+  p?: Project,
+  context = p ? contextualProbe(p, i) : "",
+) {
   if (/一定|證明|必然|全部|完全|造成/.test(answer))
     return "你的語氣很肯定。哪個限制或反例會讓你改變這個判斷？";
+  if (context) return context;
   if (/\d/.test(answer))
     return "這個數字如何取得？指出原始紀錄與單位，若是比例也請交代分母。";
   if (p && i === 1)

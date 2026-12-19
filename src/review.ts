@@ -25,7 +25,7 @@ export const packet = z
     levels: z.array(z.number().int().min(0).max(3)).length(6),
     sections: z
       .array(z.object({ name: code, text: z.string().max(16000) }).strict())
-      .max(11),
+      .max(12),
   })
   .strict();
 export type Packet = z.infer<typeof packet>;
@@ -101,6 +101,7 @@ export function evidenceSummary(p: Project) {
     })
     .join("\n\n");
 }
+export const oralLabel = "最近一次完整答辯";
 export function sections(p: Project) {
   const f = p.f;
   return [
@@ -131,6 +132,10 @@ export function sections(p: Project) {
         .join("\n\n"),
     },
     { name: "證據關聯摘要", text: evidenceSummary(p) },
+    {
+      name: oralLabel,
+      text: p.decisions.find((d) => d.kind === "defense")?.text || "",
+    },
     { name: "學習反思", text: f.reflect || "" },
     {
       name: "最近一次修訂紀錄",
